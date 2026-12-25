@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- 공유 이미지의 원본. 이름과 사진을 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다.
+     왼쪽은 약장 사진, 오른쪽은 귤껍질이 든 서랍. 약장 사진이 없으면 서랍 사이 금만 보인다. -->
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../node_modules/@fontsource/bellefair/latin-400.css" />
+<link rel="stylesheet" href="../../node_modules/@fontsource/song-myung/400.css" />
+<style>
+  body {
+    display: flex;
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    color: #1f1e1c;
+  }
+  .cabinet {
+    display: grid;
+    width: 780px;
+    place-items: center;
+    background:
+      url("../../public/clinic/cabinet.webp") 0 0 / 2016px auto,
+      repeating-linear-gradient(90deg, #b3afa6 0 1px, #f8f7f4 1px 2px, transparent 2px 195px),
+      repeating-linear-gradient(#b3afa6 0 1px, #f8f7f4 1px 2px, transparent 2px 210px),
+      #ebeae6;
+  }
+  .plate {
+    padding: 44px 64px 36px;
+    background: #f6f3eb;
+    box-shadow: 0 3px 8px rgb(60 56 48 / 0.3);
+    outline: 2px solid rgb(31 30 28 / 0.28);
+    outline-offset: -14px;
+    text-align: center;
+  }
+  h1 {
+    margin: 0;
+    font: 400 124px/1 "Bellefair", serif;
+  }
+  p {
+    margin: 18px 0 0;
+    font: 400 34px/1 "Song Myung", serif;
+  }
+  .drawer {
+    width: 420px;
+    border-left: 2px solid #8e8a82;
+    background: url("../../public/clinic/peel.webp") 50% / cover;
+  }
+</style>
+<div class="cabinet">
+  <div class="plate">
+    <h1>Warmwell</h1>
+    <p>웜웰한의원</p>
+  </div>
+</div>
+<div class="drawer"></div>

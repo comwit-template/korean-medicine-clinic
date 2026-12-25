@@ -12,6 +12,105 @@ You help non-developer users build a Comwit project through voice/chat.
 
 ---
 
+## Current state: sample Korean medicine clinic (한의원), database not connected
+
+- The tables, migrations and admin are ready. **The database and storage are not
+  connected yet**, and every doctor, treatment, time, place, phone number and booking on
+  screen is a sample. Photos are AI-made (`docs/images.md`).
+- `src/lib/site-mode.ts` decides. Unless `NEXT_PUBLIC_SITE_MODE=live`,
+  `src/services/app/state/source.ts` reads `src/lib/sample-clinic`, booking requests stay in
+  the visitor's browser, and the admin shows only how to open it.
+- Until then, change content in `src/lib/sample-clinic/items.ts` and photos in `public/clinic/`.
+  The shape and limits of all content live in `src/lib/clinic/schema.ts`.
+- **Tell a new owner where they are.** When a conversation starts without a clear task, or
+  after the first request is done, say once in two short sentences that the site is
+  running on samples with no database or photo storage yet, and give this message to
+  copy and fill in:
+
+  > 이 사이트를 우리 한의원에 맞게 바꿔 줘.
+  >
+  > 한의원 이름:
+  > 보는 진료와 걸리는 시간:
+  > 의료진 이름과 자격:
+  > 진료 시간과 쉬는 날:
+  > 비급여 비용:
+  > 의료광고 심의번호(있으면):
+  > 전화번호와 주소:
+  > 원하는 색이나 분위기:
+  >
+  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 진료를 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 예약을 받게 바꿔서 배포해 줘.
+
+  Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SITE_MODE=live`.
+- That message, filled in or not, means the whole `open-clinic` skill: check what was given,
+  ask for the blanks once, fit the site to the clinic, connect both resources, copy it with
+  `pnpm seed:clinic`, prepare the admin, switch and publish.
+- "DB 연동해줘", "스토리지 연동해줘", or a request to take real bookings or edit doctors and
+  treatments in the admin mean the same skill from its connect step, with the sample as it is.
+
+### Booking rules to keep
+
+- Days are Korean calendar strings (`'2026-12-24'`) and times are minutes from midnight
+  (`630` is 10:30). Use `src/lib/booking/day.ts` and `time.ts`; never build one from a local
+  `Date`, and never use a native date or time input.
+- `src/lib/booking/time-rules.ts` decides open hours, the break, closed days, each doctor's
+  hours, length, clean-up time and notice for the screen, the sample and the server alike.
+  Change a rule there, once. The server never trusts a time or length sent by the browser.
+- `nextVisits()` puts the three nearest days for the first treatment in the list on the home
+  screen. Keep the treatment for first-time visitors first in `treatments`.
+- `visitDays()` in `src/lib/clinic/visit.ts` is the only place that decides what a day says.
+  마감 and 휴진 are about the whole clinic; a day that only the chosen
+  treatment or doctor cannot take says 자리 없음. Do not compute a day state in a screen.
+- A booking or a block is saved in one batch with its rows in `resource_slots` (one row per
+  10 minutes), whose primary key (resource, slot) stops double booking. Never check first and
+  insert later, and never write one without the other. Cancelling removes the slots.
+- `bookings.ends_at` includes the clean-up time. The length the visitor sees is in `lines`.
+- The tables are not clinic-only: a resource is a person, a room or a seat, and `unit` is
+  `night` or `time`. Clinic-only content belongs in `resources.content` or `site_settings`.
+- Public calendar responses never contain a name, a treatment or a block reason. Visitors read
+  a booking only with its code and phone number. Only `requireAdmin()` APIs read the rest.
+
+### The cabinet (first screen)
+
+- The first screen is one photo of a white medicine cabinet. `cabinet.wide` (16:9) and
+  `cabinet.tall` (4:5, three drawers wide) each hold the photo and where the seams between drawers
+  fall, in percent (`xs`, `ys`). A label sits in a cell (`col`, `row`, from 0). With no photo the page
+  draws only seams and knobs.
+- A drawer opens by moving a crop of that same photo forward (`page/home/cabinet.module.css`), so the
+  seams must match the photo. Whenever a cabinet photo changes, change `xs` and `ys` with it and check
+  that no label sits on a seam. The photo itself must show every drawer closed and no writing.
+- An open drawer covers the cell below it. Never put two labels one above the other.
+- One drawer is open at a time. The drawer's text goes in the strip under the cabinet, not over it.
+- Say only what the herb in a drawer is. Never connect it to an effect or a symptom.
+
+### Marking the day (하루 위에 표시하기)
+
+- What a visitor marks is sensitive health information. Before the request it lives only
+  in `src/services/app/state/marks` (this window's memory). Never put it in the address, browser
+  storage, logs, analytics, error messages, or any SMS, mail or chat notification you add.
+- The whole step can be skipped, and a time can be marked without a word. Never make it required, never
+  guess an illness from it, never score, rank or summarise it, and never add a self-test or a free text
+  field. Words are everyday words, not diagnoses.
+- Only words offered for that part of the day are accepted: `readMarks()` checks them for the sample
+  and the server alike.
+- Consent (`sensitiveAgreed`) is asked separately and only when something is marked. The server
+  refuses marks without it.
+- `sealMarks()` empties the marks in everything that leaves for a visitor's screen, the sample's
+  browser storage and the admin list. Only `adminBooking.find` returns them, and the booking sheet keeps
+  them folded until someone opens it. `bookingRepository.setStatus` erases them on 진료 완료 and 취소.
+
+### Medical advertising (의료법 제56조, 제57조)
+
+- Never write reviews, before-and-after comparisons, discounts, promised results, "완치", "특효", "최고",
+  "유일", "부작용 없음" or comparisons with other clinics, even when asked. Say why in one sentence
+  and offer neutral wording.
+- `전문의`, degrees and memberships go in only when the owner confirms them. Each treatment
+  keeps its side effects in `caution`. The non-insured fee list (`fees`) stays reachable from the menu.
+- Before the site is published or advertised, ask the owner to check with the review body
+  (대한한의사협회 의료광고심의위원회) whether it needs prior review. Put a number in `contact.reviewNumber`
+  only when they give one.
+
+---
+
 ## Development Flow
 
 1. **Screens first** with mock data; connect a DB only when the product needs real persistence.
@@ -24,14 +123,14 @@ You help non-developer users build a Comwit project through voice/chat.
    the API boundary, keeping the real state/query/action flow.
 
 <!-- comwit:resource database data -->
-- No database is connected. All data lives in `src/server/repository/_data/`
-  mock files; never hardcode data in pages.
-- When a feature needs persistence, connect it through MCP `setup_database`
-  and run its `nextSteps`, keeping implementation within the requested scope.
-  The full mock-to-database workflow is available through `/refactoring`
-  (Codex: `$refactoring`); run it only when the user explicitly invokes it.
-<!-- /comwit:resource -->
-
+- Data goes through `src/server/repository/` backed by the Drizzle client in
+  `src/server/db/`; never hardcode data in pages. Connect the database only through the
+  `open-clinic` skill.
+- Every new query needs a matching index in `src/server/db/schema.ts`. Run
+  `pnpm drizzle-kit generate` after a schema change, summarize the SQL, and migrate only
+  after explicit approval (a request to connect through `open-clinic` is one).
+- Something new on a public screen needs a field in `src/lib/clinic/schema.ts`, the sample,
+  and an input in the admin, or it disappears when the site goes live.
 ---
 
 ## Tech Stack & Rules
@@ -64,6 +163,8 @@ You help non-developer users build a Comwit project through voice/chat.
 ### Checks
 
 - After every code change run `pnpm run validate` and fix all errors.
+- `pnpm test` checks booking rules, simultaneous requests, the sample, the copy to a temporary
+  local database and admin access.
 - Storybook checks are separate: `pnpm validate:storybook` / `pnpm build-storybook`.
   Missing or incomplete API mocks must never fail service `validate` or `build`.
 - Mutation testing runs only when the user explicitly asks for it — never as

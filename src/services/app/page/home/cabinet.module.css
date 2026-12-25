@@ -1,0 +1,286 @@
+/*
+ * 약장. 사진 한 장 위에 이름표가 붙은 서랍만 따로 올려 두고, 누른 서랍을 앞으로 당긴다.
+ * 서랍의 앞면은 약장 사진에서 그 칸만 잘라 쓰므로 닫혀 있을 때는 사진과 한 몸으로 보인다.
+ * 넓은 화면의 값은 --w*, 휴대폰의 값은 --t* 이고 아래 미디어 쿼리 한 곳에서 고른다.
+ */
+.frame {
+  /* 화면 높이에서 빼는 위 막대와 아래 한 줄 */
+  --around: 13.375rem;
+  position: relative;
+  container-type: size;
+  aspect-ratio: 4 / 5;
+  overflow-x: clip;
+  background: var(--canvas);
+}
+.photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 80cqh);
+  aspect-ratio: 4 / 5;
+  translate: -50% -50%;
+}
+.photo > picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wideOnly {
+  display: none;
+}
+
+/* 약장 사진이 없을 때만 쓰는 금과 손잡이 */
+.vertical,
+.horizontal,
+.knob {
+  position: absolute;
+  pointer-events: none;
+}
+.vertical {
+  top: 0;
+  bottom: 0;
+  left: calc(var(--at) * 1%);
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(90deg, #b3afa6 50%, #f8f7f4 50%);
+}
+.horizontal {
+  right: 0;
+  left: 0;
+  top: calc(var(--at) * 1%);
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(#b3afa6 50%, #f8f7f4 50%);
+}
+.knob {
+  width: 0.75rem;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #f8f7f4;
+  box-shadow: 0 0 0 1px #c4c0b7, 0 3px 4px -1px rgb(60 56 48 / 0.35);
+}
+
+.drawer {
+  --x: var(--tx);
+  --y: var(--ty);
+  --w: var(--tw);
+  --h: var(--th);
+  --front: var(--tall-photo);
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--y) * 100%);
+  width: calc(var(--w) * 100%);
+  height: calc(var(--h) * 100%);
+  container-type: size;
+}
+.drawer[data-open='true'] {
+  z-index: 2;
+}
+/* 닫히는 동안에도 옆 서랍 위에 있다. */
+.drawer:not([data-open='true']) {
+  z-index: 1;
+  transition: z-index 0s 0.8s;
+}
+
+/* 서랍이 빠진 자리와 앞면이 아래 칸에 드리우는 그늘 */
+.hole {
+  position: absolute;
+  inset: 1px;
+  background: linear-gradient(#6d6961, var(--shade) 60%);
+  opacity: 0;
+  transition: opacity 0.2s 0.65s;
+}
+.cast {
+  position: absolute;
+  inset: 45% -6% -92%;
+  background: rgb(52 48 40 / 0.42);
+  filter: blur(14px);
+  opacity: 0;
+  transform: translateY(-52%);
+  transition: opacity 0.6s, transform 0.85s cubic-bezier(0.3, 0.75, 0.15, 1);
+}
+.drawer[data-open='true'] > .hole {
+  opacity: 1;
+  transition-delay: 0s;
+}
+.drawer[data-open='true'] > .cast {
+  opacity: 1;
+  transform: none;
+}
+
+/* 눈높이가 서랍보다 위에 있어 앞으로 당기면 안에 든 것이 보인다. 휴대폰에서는 옆 칸을 덜 덮게 더 멀리서 본다. */
+.scene {
+  --eye: 900cqw;
+  --height: -500cqw;
+  --pull: 100cqw;
+  position: absolute;
+  inset: 0;
+  perspective: var(--eye);
+  perspective-origin: 50% var(--height);
+  pointer-events: none;
+}
+.tray {
+  position: absolute;
+  top: 7cqh;
+  left: 0;
+  width: 100%;
+  height: var(--pull);
+  overflow: hidden;
+  transform: rotateX(90deg);
+  transform-origin: top;
+}
+.fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 3cqw solid #dedbd4;
+  border-bottom-width: 1.5cqw;
+  background: var(--fill-strong);
+  transform: translateY(-100%);
+  transition: transform 0.85s cubic-bezier(0.3, 0.75, 0.15, 1);
+}
+.fill::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(40 36 28 / 0.42), transparent 34%), linear-gradient(90deg, rgb(40 36 28 / 0.16), transparent 9% 91%, rgb(40 36 28 / 0.16));
+  content: '';
+}
+.fill > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.08;
+}
+.front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background-color: var(--canvas);
+  background-image: var(--front);
+  background-position: calc(var(--x) / (1 - var(--w)) * 100%) calc(var(--y) / (1 - var(--h)) * 100%);
+  background-size: calc(100% / var(--w)) calc(100% / var(--h));
+  transition: transform 0.85s cubic-bezier(0.3, 0.75, 0.15, 1), box-shadow 0.85s;
+  cursor: pointer;
+  outline: none;
+  pointer-events: auto;
+}
+.front[data-drawn='true'] {
+  box-shadow: inset 1px 1px 0 #f8f7f4, inset -1px -1px 0 #b3afa6;
+}
+.front:focus-visible .plate {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .drawer:not([data-open='true']) .front:hover {
+    transform: translateZ(9cqw);
+  }
+}
+.drawer[data-open='true'] .front {
+  transform: translateZ(var(--pull));
+}
+.drawer[data-open='true'] .fill {
+  transform: none;
+}
+
+/* 처음 열릴 때 한 번만 앞으로 나온다. */
+.drawer[data-open='true'][data-first='true'] .front {
+  animation: pull 1.15s 0.45s cubic-bezier(0.3, 0.75, 0.15, 1) backwards;
+}
+.drawer[data-open='true'][data-first='true'] .fill {
+  animation: slide 1.15s 0.45s cubic-bezier(0.3, 0.75, 0.15, 1) backwards;
+}
+.drawer[data-open='true'][data-first='true'] > .cast {
+  animation: fade 1.15s 0.45s cubic-bezier(0.3, 0.75, 0.15, 1) backwards;
+}
+@keyframes pull {
+  from {
+    transform: translateZ(0);
+  }
+}
+@keyframes slide {
+  from {
+    transform: translateY(-100%);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(-52%);
+  }
+}
+
+.plate {
+  position: absolute;
+  top: 37%;
+  left: 50%;
+  padding: 0.62em 0.85em 0.58em;
+  font-size: clamp(0.8125rem, 11cqw, 1.3125rem);
+  translate: -50% -50%;
+  box-shadow: 0 1px 2px rgb(60 56 48 / 0.28);
+}
+.name {
+  padding-inline: 0.72em;
+  font-size: clamp(1rem, 14cqw, 1.875rem);
+}
+
+@media (min-width: 768px) and (min-aspect-ratio: 1 / 1) {
+  .frame {
+    aspect-ratio: auto;
+    height: max(30rem, calc(100svh - var(--around)));
+    overflow: hidden;
+  }
+  .photo {
+    width: max(100cqw, calc(100cqh * 16 / 9));
+    aspect-ratio: 16 / 9;
+  }
+  .drawer {
+    --x: var(--wx);
+    --y: var(--wy);
+    --w: var(--ww);
+    --h: var(--wh);
+    --front: var(--wide-photo);
+  }
+  .scene {
+    --eye: 550cqw;
+    --height: -280cqw;
+  }
+  .wideOnly {
+    display: contents;
+  }
+  .tallOnly {
+    display: none;
+  }
+}
+@media (min-width: 768px) and (max-aspect-ratio: 1 / 1) {
+  .frame {
+    aspect-ratio: auto;
+    height: calc(100svh - var(--around));
+    max-height: 125vw;
+    overflow: hidden;
+  }
+  /* 위의 이름표가 잘리지 않게 아래의 빈 줄을 가린다. */
+  .photo {
+    top: 0;
+    translate: -50% 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .frame {
+    --around: 11.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .front,
+  .fill,
+  .hole,
+  .cast {
+    transition: none !important;
+    animation: none !important;
+  }
+}

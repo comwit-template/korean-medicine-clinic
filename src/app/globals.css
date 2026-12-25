@@ -2,18 +2,60 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 웜웰 테마. 회백색 칠, 먹색 글자, 귤껍질 주황 한 점. 주황은 표시한 때와 지금 있는 곳에만 쓰고 글자에는 쓰지 않는다.
+   아래 색을 바꾸면 사이트와 관리자 전체가 바뀐다. 전역 요소 규칙은 @layer base 안에 둔다. */
+:root {
+  --canvas: #ebeae6; /* 약장의 칠 */
+  --canvas-raised: #f5f4f1;
+  --canvas-overlay: #f5f4f1;
+  --surface-subtle: #e2e0db;
+  --fill: #dbd9d3;
+  --fill-strong: #cbc8c1;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  --ink: #1f1e1c; /* 먹 */
+  --ink-soft: #45433f;
+  --ink-muted: #615e58;
+  --ink-subtle: #6e6b65;
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+  --line: #cfccc5; /* 서랍 사이 금 */
+  --line-strong: #a8a49b;
+
+  --brand: #1f1e1c;
+  --brand-foreground: #f5f4f1;
+  --brand-strong: #3a3834;
+  --brand-ink: #1f1e1c;
+  --brand-surface: #dfddd7;
+
+  --paper: #f6f3eb; /* 이름표 */
+  --peel: #cf6a22; /* 귤껍질 */
+  --shade: #8e8a82; /* 서랍이 빠진 안쪽 */
+
+  --display-font: var(--font-serif);
+  --text-scale: 1.04;
+  /* 약장처럼 모든 모서리가 곧다. */
+  --radius: 0px;
+  --card-radius: 0px;
+  --sheet-radius: 0px;
+  --pill-radius: 0px;
+}
+
+@theme inline {
+  /* 이름표와 제목은 송명, 가운데 영어 이름은 벨레페어. 본문은 프리텐다드. */
+  --font-serif: "Song Myung", var(--font-sans);
+  --font-name: "Bellefair", "Song Myung", serif;
+  --color-paper: var(--paper);
+  --color-peel: var(--peel);
+  --color-shade: var(--shade);
+}
 
 @layer base {
+  /* 한글이 낱말 가운데에서 끊기지 않게 한다. */
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    /* 송명은 굵기가 하나다. 브라우저가 억지로 굵게 만들지 않게 한다. */
+    font-synthesis: none;
+  }
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or
      not the page scrolls. Dialog scroll locks (react-remove-scroll) add a margin equal to
      the scrollbar width; the gutter already holds that space, so cancel the margin.
@@ -23,5 +65,14 @@
   }
   html body[data-scroll-locked] {
     margin-right: 0 !important;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

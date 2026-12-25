@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- 탭 아이콘과 앱 아이콘의 원본. 글자를 고친 뒤 1024×1024 화면으로 열어 찍고 pnpm brand:icons <사진> 을 실행한다. -->
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../node_modules/@fontsource/bellefair/latin-400.css" />
+<style>
+  body {
+    display: grid;
+    width: 1024px;
+    height: 1024px;
+    margin: 0;
+    overflow: hidden;
+    place-items: center;
+    background: #f6f3eb;
+    color: #1f1e1c;
+    font: 400 720px/1 "Bellefair", serif;
+  }
+  body::before {
+    position: absolute;
+    inset: 84px;
+    border: 12px solid rgb(31 30 28 / 0.28);
+    content: "";
+  }
+  span {
+    translate: 0 5%;
+  }
+</style>
+<span>W</span>
