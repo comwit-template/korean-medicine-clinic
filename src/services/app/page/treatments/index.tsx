@@ -16,7 +16,7 @@ export default function Treatments() {
     <div className="pb-24 md:pb-40">
       <div className={cn(container, 'pt-10 md:pt-20')}>
         <h1 className={pageTitle}>진료</h1>
-        <p className="mt-4 max-w-md text-body text-pretty text-soft-foreground">병 이름을 몰라도 돼요. 오시는 까닭에 가까운 서랍을 열어 보세요.</p>
+        <p className="mt-4 max-w-md text-body text-pretty text-soft-foreground">첫 방문이거나 어떤 진료를 받을지 고민이라면 {info.treatments[0].name}({info.treatments[0].minutes}분)을 선택해 주세요.</p>
       </div>
       <nav aria-label="진료 고르기" className="mt-8 border-y border-border md:mt-14">
         <ul className={cn(container, 'no-scrollbar flex gap-3 overflow-x-auto py-4 md:py-6')}>
@@ -29,7 +29,7 @@ export default function Treatments() {
         <Drawer key={treatment.id} treatment={treatment} doctors={doctors.filter(({ treatmentIds }) => treatmentIds.includes(treatment.id))} />
       ))}
       <div className={cn(container, 'pt-12')}>
-        <Button asChild variant="outline" className="h-13 px-7 text-body"><Link href="/fees">비용 안내 보기</Link></Button>
+        <Button asChild variant="outline" className="h-13 px-7 text-body"><Link href="/fees">진료비 안내</Link></Button>
       </div>
     </div>
   )
@@ -46,17 +46,17 @@ function Drawer({ treatment, doctors }: { treatment: Treatment; doctors: Doctor[
           <figcaption className="px-5 py-4 text-label text-pretty text-muted-foreground sm:px-10 lg:pl-14"><span className="font-medium text-foreground">{herb}</span> {inside}</figcaption>
         </figure>
         <div className="flex flex-col px-5 pt-6 pb-12 sm:px-10 md:py-14 lg:px-16 lg:py-20">
-          <h2 className="font-serif text-[2.25rem] leading-tight tracking-[-0.02em] lg:text-[3.25rem]">{name}</h2>
+          <h2 className="font-serif text-[2.25rem] leading-tight tracking-[-0.02em] lg:text-[3.25rem]">{name} <span className="text-title-md tabular-nums">{minutes}분</span></h2>
           <p className="mt-3 text-title-md font-normal text-pretty">{summary}</p>
           <p className="mt-3 max-w-md text-body text-pretty text-soft-foreground">{when}</p>
           <ol className="mt-8 border-t border-border">
             {steps.map((step) => <li key={step} className="border-b border-border py-3.5 text-body">{step}</li>)}
           </ol>
-          <h3 className="mt-8 text-label font-medium">미리 알아 두세요</h3>
+          <h3 className="mt-8 text-label font-medium">주의사항과 부작용</h3>
           <p className="mt-2 text-body-sm text-pretty text-soft-foreground">{caution}</p>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 md:mt-auto md:pt-10">
-            <Button asChild className="h-13 px-8 text-body font-medium"><Link href={`/reserve?treatment=${id}`}>시각 고르기</Link></Button>
-            <p className="text-label text-muted-foreground"><span className="tabular-nums">{minutes}분</span>{doctors.length ? `, ${doctors.map((doctor) => doctor.name).join(' · ')}` : ''}</p>
+            <Button asChild className="h-13 px-8 text-body font-medium"><Link href={`/reserve?treatment=${id}`}>예약 가능 시간 보기</Link></Button>
+            <p className="text-label text-muted-foreground">{doctors.length ? `${doctors.map((doctor) => doctor.name).join(' · ')}` : ''}</p>
           </div>
         </div>
       </div>

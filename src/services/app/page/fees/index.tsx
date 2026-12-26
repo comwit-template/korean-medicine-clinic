@@ -18,11 +18,11 @@ export default function Fees() {
         <div>
           {feeText ? (
             <div className="mb-14">
-              <h2 className="font-serif text-title-lg">건강보험이 되는 진료</h2>
+              <h2 className="font-serif text-title-lg">건강보험 적용 진료</h2>
               <p className="mt-3 max-w-lg text-body text-pretty text-soft-foreground">{feeText}</p>
             </div>
           ) : null}
-          <h2 className="font-serif text-title-lg">건강보험이 되지 않는 진료</h2>
+          <h2 className="font-serif text-title-lg">비급여 진료 및 제증명 수수료</h2>
           {fees.length ? (
             <dl className="mt-5 border-t border-input">
               {fees.map(({ name, price, note }) => (
@@ -34,10 +34,10 @@ export default function Fees() {
               ))}
             </dl>
           ) : (
-            <p className="mt-3 text-body text-soft-foreground">전화로 물어봐 주세요.</p>
+            <p className="mt-3 text-body text-soft-foreground">비용은 전화로 문의해 주세요.</p>
           )}
-          <p className="mt-6 text-label text-pretty text-muted-foreground">비용은 진료를 본 날 한의원에서 내요. 궁금하면 오시기 전에 <a href={`tel:${contact.phone}`} className="tabular-nums underline underline-offset-4">{contact.phone}</a>로 물어봐 주세요.</p>
-          <Button asChild className="mt-10 h-13 px-8 text-body font-medium"><Link href="/reserve">예약하기</Link></Button>
+          <p className="mt-6 text-label text-pretty text-muted-foreground">진료비는 진료 당일 한의원에서 결제합니다. 비용 문의 <a href={`tel:${contact.phone}`} className="tabular-nums underline underline-offset-4">{contact.phone}</a></p>
+          <Button asChild className="mt-10 h-13 px-8 text-body font-medium"><Link href="/reserve">진료 선택</Link></Button>
         </div>
         {photo ? <Photo image={photo} alt="" sizes="(min-width: 1024px) 36vw, 100vw" className={cn(bleed, 'aspect-square lg:sticky lg:top-28')} /> : null}
       </div>

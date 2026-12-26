@@ -8,7 +8,7 @@ import { useMarks } from '@/services/app/state/marks'
 import { DayStrip } from './day-strip'
 
 /**
- * 하루 위에 표시하기. 줄에서 시각을 누르고 그때의 평소 말을 고른다. 시각만 남겨도 된다.
+ * 하루 위에 표시하기. 줄에서 시각을 누르고 그때의 평소 말을 고른다. 시간만 남겨도 된다.
  * 고른 말로 병을 짐작하거나 점수를 매기지 않는다.
  */
 export function DayMarker({ day }: { day: Clinic['day'] }) {
@@ -21,7 +21,7 @@ export function DayMarker({ day }: { day: Clinic['day'] }) {
       <div className="mt-8 grid gap-x-16 gap-y-8 md:mt-10 lg:grid-cols-[2fr_1fr]">
         <div>
           {hour === null ? (
-            <p className="font-serif text-title-lg text-muted-foreground">줄 위의 시각을 눌러 보세요.</p>
+            <p className="font-serif text-title-lg text-muted-foreground">불편한 시간대를 선택해 주세요.</p>
           ) : (
             <>
               <div className="flex items-center gap-1">
@@ -43,26 +43,26 @@ export function DayMarker({ day }: { day: Clinic['day'] }) {
                         onClick={() => actions.toggle(word)}
                         className={cn('flex h-13 w-full items-center justify-between gap-2 px-4 text-left text-body whitespace-normal', on ? 'bg-paper font-medium' : 'hover:bg-secondary', !word && !on && 'text-muted-foreground')}
                       >
-                        {word || '시각만 표시할게요'}
+                        {word || '시간만 표시'}
                         <span aria-hidden="true" className={cn('size-2.5 shrink-0 rounded-full', on ? 'bg-peel' : 'bg-transparent')} />
                       </Button>
                     </li>
                   )
                 })}
               </ul>
-              {full ? <p className="mt-3 text-label text-muted-foreground">표시는 {MARK_MAX}개까지 담을 수 있어요.</p> : null}
+              {full ? <p className="mt-3 text-label text-muted-foreground">최대 {MARK_MAX}개까지 표시할 수 있습니다.</p> : null}
             </>
           )}
         </div>
         {marks.length ? (
           <div>
-            <h3 className="text-label font-medium">표시한 하루</h3>
+            <h3 className="text-label font-medium">선택한 시간과 증상</h3>
             <ul className="mt-3 border-t border-border">
               {marks.map((mark) => (
                 <li key={`${mark.hour}${mark.word}`} className="flex items-center justify-between border-b border-border text-body">
                   <Button type="button" variant="plain" size="none" onClick={() => actions.point(mark.hour)} className="min-h-12 flex-1 justify-start text-left whitespace-normal">
                     <span className="w-22 shrink-0 font-serif">{hourLabel(mark.hour)}</span>
-                    <span>{mark.word || '시각만'}</span>
+                    <span>{mark.word || '시간만'}</span>
                   </Button>
                   <Button type="button" variant="ghost" className="-mr-3 size-11 p-0 text-muted-foreground" onClick={() => actions.remove(mark)} aria-label={`${markLabel(mark)} 빼기`}><XIcon className="size-4" /></Button>
                 </li>

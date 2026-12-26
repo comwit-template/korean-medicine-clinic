@@ -9,16 +9,17 @@ import type { Person } from './person-step'
 export function ConfirmStep({ visit, person, marks, questions }: { visit: { treatment: Treatment; doctor: Doctor; day: Day; start: number }; person: Person; marks: Mark[]; questions: Question[] }) {
   const { treatment, doctor, day, start } = visit
   const rows = [
-    ['진료', `${treatment.name}, ${treatment.minutes}분쯤`],
+    ['진료', `${treatment.name}, ${treatment.minutes}분`],
     ['담당', `${doctor.name} ${doctor.role}`],
-    ['시각', `${dayLabel(day)} ${clockLabel(start)}`],
+    ['희망 일시', `${dayLabel(day)} ${clockLabel(start)}`],
     ['예약자', [person.name, person.phone].filter(Boolean).join(' · ')],
     ...questions.flatMap(({ id, label }) => (person.answers[id] ? [[label, person.answers[id]]] : [])),
-    ['표시한 하루', marks.map(markLabel).join('\n') || '비워 두었어요'],
+    ['사전 문진', marks.map(markLabel).join('\n') || '건너뜀'],
   ]
   return (
     <>
-      <h1 className={pageTitle}>이대로 신청할까요?</h1>
+      <h1 className={pageTitle}>신청 내용 확인</h1>
+      {sampleSite ? <p className="mt-3 text-body text-pretty">예약 체험용입니다. 한의원에 전송하지 않으며 실제 예약을 접수하거나 확정하지 않습니다.</p> : null}
       {marks.length ? <DayStrip marks={marks} className="mt-9" /> : null}
       <dl className="mt-8 border-t border-border">
         {rows.map(([name, value]) => (
@@ -28,11 +29,10 @@ export function ConfirmStep({ visit, person, marks, questions }: { visit: { trea
           </div>
         ))}
       </dl>
-      <h2 className="mt-10 font-serif text-title-lg">신청한 다음에는</h2>
-      <p className="mt-2 text-body text-pretty text-soft-foreground">한의원에서 확인하고 전화나 문자로 확정을 알려 드려요. 연락에는 표시한 하루를 넣지 않아요. 비용은 진료를 본 날 내요.</p>
-      <h2 className="mt-8 font-serif text-title-lg">미리 알아 두세요</h2>
+      <h2 className="mt-10 font-serif text-title-lg">예약 확정과 결제</h2>
+      <p className="mt-2 text-body text-pretty text-soft-foreground">{sampleSite ? '체험 중에는 확정 연락이나 결제가 없습니다.' : '한의원에서 일정을 확인한 후 전화나 문자로 예약 확정을 안내합니다. 안내 시 문진 내용은 포함하지 않습니다. 진료비는 진료 당일 한의원에서 결제합니다.'}</p>
+      <h2 className="mt-8 font-serif text-title-lg">주의사항과 부작용</h2>
       <p className="mt-2 text-body text-pretty text-soft-foreground">{treatment.caution}</p>
-      {sampleSite ? <p className="mt-8 border-t border-border pt-4 text-label text-muted-foreground">연결하기 전이라 신청해도 한의원에 접수되지 않아요.</p> : null}
     </>
   )
 }

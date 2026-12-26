@@ -23,7 +23,7 @@ export function VisitPreview({ visit: { title, text, scenes } }: { visit: Clinic
               </li>
             ))}
           </ol>
-          <Link href="/first-visit" className={cn(textLink, 'mt-4 self-start md:mb-10 lg:mb-0')}>차례로 보기</Link>
+          <Link href="/first-visit" className={cn(textLink, 'mt-4 self-start md:mb-10 lg:mb-0')}>첫 방문 절차 보기</Link>
         </div>
       </div>
     </section>

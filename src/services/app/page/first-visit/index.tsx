@@ -38,7 +38,7 @@ export default function FirstVisit() {
         </section>
       ) : null}
       <div className={cn(container, 'mt-14 md:mt-20')}>
-        <Button asChild className="h-13 px-8 text-body font-medium"><Link href={`/reserve?treatment=${first.id}`}>첫 진료 예약하기</Link></Button>
+        <Button asChild className="h-13 px-8 text-body font-medium"><Link href={`/reserve?treatment=${first.id}`}>초진 예약 가능 시간 보기</Link></Button>
       </div>
     </div>
   )

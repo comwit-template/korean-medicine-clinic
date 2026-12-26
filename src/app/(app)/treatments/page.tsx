@@ -3,7 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 import { PageBones } from "@/services/app/_components";
 import Treatments from "@/services/app/page/treatments";
 
-export const metadata = buildMetadata({ title: "진료", description: "목과 허리, 소화, 잠처럼 오시는 까닭에 가까운 서랍을 열어 보세요. 순서와 주의할 점을 적었어요.", path: "/treatments" });
+export const metadata = buildMetadata({ title: "진료", description: "진료별 소요 시간과 진료 순서, 부작용과 주의사항을 확인할 수 있습니다.", path: "/treatments" });
 
 export default function Page() {
   return (

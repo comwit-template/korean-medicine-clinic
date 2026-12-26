@@ -7,6 +7,7 @@ import { Input } from '@/lib/components/ui/input'
 import { Label } from '@/lib/components/ui/label'
 import { TextField } from '@/lib/components/ui/text-field'
 import type { Question } from '@/lib/clinic'
+import { sampleSite } from '@/lib/site-mode'
 import { pageTitle } from '@/services/app/_components'
 
 export type Person = { name: string; phone: string; answers: Record<string, string>; agreed: boolean }
@@ -17,7 +18,8 @@ export function PersonStep({ person, questions, errors, onChange }: { person: Pe
   const answer = (id: string, value: string) => onChange({ answers: { ...person.answers, [id]: value } })
   return (
     <>
-      <h1 className={pageTitle}>누가 오시나요?</h1>
+      <h1 className={pageTitle}>예약자 정보</h1>
+      {sampleSite ? <p className="mt-3 max-w-xl text-body text-pretty">예약 체험용입니다. 실제 개인정보는 입력하지 마세요. 신청 내역은 이 브라우저에만 남고 한의원에 전송하지 않습니다.</p> : null}
       <div className="mt-8 max-w-xl space-y-7">
         <div className="grid gap-5 sm:grid-cols-2">
           <div id="person-name">
@@ -56,7 +58,7 @@ export function PersonStep({ person, questions, errors, onChange }: { person: Pe
           {errors.answers ? <p role="alert" className="text-label text-destructive">{errors.answers}</p> : null}
         </div>
         <div className="space-y-5 border-t border-border pt-6">
-          <Agree id="agreed" on={person.agreed} error={errors.agreed} onChange={(agreed) => onChange({ agreed })} title="개인정보 수집과 이용에 동의해요" text="이름과 전화번호, 고른 진료와 시각을 예약을 확인하고 안내하는 데 쓰고, 진료를 마친 뒤 1년이 지나면 지워요. 동의하지 않으면 신청할 수 없어요." />
+          <Agree id="agreed" on={person.agreed} error={errors.agreed} onChange={(agreed) => onChange({ agreed })} title="개인정보 수집·이용에 동의합니다" text={sampleSite ? '입력한 이름과 전화번호, 진료 일정과 추가 답변은 이 브라우저에서 최근 10건까지 조회할 수 있습니다. 체험을 계속하려면 동의가 필요합니다.' : '이름, 전화번호, 선택한 진료와 예약 시간을 예약 확인 및 안내에 사용합니다. 진료 완료 1년 후 삭제하며, 동의하지 않으시면 신청할 수 없습니다.'} />
         </div>
       </div>
     </>

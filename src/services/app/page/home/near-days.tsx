@@ -14,10 +14,11 @@ export function NearDays({ clinic, doctors }: { clinic: Clinic; doctors: Doctor[
   const [first] = clinic.treatments
   const next = calendar ? nextVisits(clinic, doctors, calendar, first) : null
   return (
-    <section className={cn(container, 'pt-24 pb-24 md:pt-40 md:pb-40')}>
-      <h2 className={sectionTitle}>가장 가까운 날</h2>
+    <section className={cn(container, 'pt-14 md:pt-20')}>
+      <h2 className={sectionTitle}>예약 가능한 날짜</h2>
+      <p className="mt-3 text-body text-soft-foreground">처음 오시는 분 기준 · {first.name} {first.minutes}분</p>
       {failed || next?.length === 0 ? (
-        <p className="mt-6 text-body text-pretty">{failed ?? '지금은 비어 있는 날이 없어요.'} 전화로 물어봐 주세요. <a href={`tel:${clinic.contact.phone}`} className="tabular-nums underline underline-offset-4">{clinic.contact.phone}</a></p>
+        <p className="mt-6 text-body text-pretty">{failed ?? '현재 예약 가능한 날짜가 없습니다.'} 문의 <a href={`tel:${clinic.contact.phone}`} className="tabular-nums underline underline-offset-4">{clinic.contact.phone}</a></p>
       ) : (
         <ul className="mt-8 grid border border-border md:mt-12 md:grid-cols-3">
           {(next ?? [null, null, null]).map((item, index) => (
@@ -25,7 +26,7 @@ export function NearDays({ clinic, doctors }: { clinic: Clinic; doctors: Doctor[
               {item ? (
                 <Link
                   href={`/reserve?treatment=${first.id}&day=${item.day}`}
-                  aria-label={`${dayLabel(item.day)} ${clockLabel(item.time.start)}부터 예약하기`}
+                  aria-label={`${dayLabel(item.day)} ${clockLabel(item.time.start)}부터 예약 가능`}
                   className={cn('flex items-baseline justify-between gap-4 bg-card px-5 py-5 transition-colors hover:bg-paper md:block md:px-8 md:py-9', focusRing)}
                 >
                   <span className="font-serif text-[2.5rem] leading-none tabular-nums md:block md:text-[4.5rem]">{shortDay(item.day)}</span>

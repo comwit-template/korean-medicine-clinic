@@ -8,7 +8,7 @@ const tabs = [
   { href: '/', label: '약장' },
   { href: '/treatments', label: '진료' },
   { href: '/reserve', label: '예약' },
-  { href: '/doctors', label: '의료진' },
+  { href: '/doctors', label: '진료표' },
   { href: '/location', label: '오시는 길' },
 ]
 

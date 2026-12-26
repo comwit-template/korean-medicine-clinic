@@ -11,9 +11,9 @@ export function TreatmentStep({ clinic, draft: { treatment: picked, go } }: { cl
   const count = useMarks((state) => ({ count: state.marks.length })).count
   return (
     <>
-      <h1 className={pageTitle}>어떤 일로 오시나요?</h1>
-      <p className="mt-3 text-body text-pretty text-soft-foreground">잘 모르겠으면 맨 앞을 골라 주세요. 만나서 함께 정해요.</p>
-      {count ? <p className="mt-2 text-label text-muted-foreground">표시한 하루 {count}개를 그대로 가지고 있어요.</p> : null}
+      <h1 className={pageTitle}>진료 선택</h1>
+      <p className="mt-3 text-body text-pretty text-soft-foreground">첫 방문이거나 진료 선택이 어려우면 {clinic.treatments[0].name}({clinic.treatments[0].minutes}분)을 선택해 주세요.</p>
+      {count ? <p className="mt-2 text-label text-muted-foreground">문진 단계에서 표시한 내용 {count}개를 확인할 수 있습니다.</p> : null}
       <ul className="mt-8 grid border-t border-border sm:grid-cols-2 sm:border-l md:mt-12 lg:grid-cols-3">
         {clinic.treatments.map((treatment) => (
           <li key={treatment.id} className="border-b border-border sm:border-r">

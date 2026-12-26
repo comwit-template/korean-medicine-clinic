@@ -13,13 +13,13 @@ export default function Home() {
   if (!clinic.view.data) return null
   const { clinic: info, doctors } = clinic.view.data
   return (
-    <>
+    <div className="pb-20 md:pb-32">
       <Hero clinic={info} doctors={doctors} />
+      <NearDays clinic={info} doctors={doctors} />
       <DaySection day={info.day} />
       <VisitPreview visit={info.visit} />
       <ToolGrid tools={info.tools} />
-      <DoctorRow doctors={doctors} />
-      <NearDays clinic={info} doctors={doctors} />
-    </>
+      <DoctorRow doctors={doctors.filter((doctor) => doctor.photo)} />
+    </div>
   )
 }

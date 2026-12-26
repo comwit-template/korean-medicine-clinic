@@ -4,7 +4,7 @@ export const siteConfig = {
   /** 로고 글자. 관리자와 없는 화면에서 쓴다. 사이트의 이름은 한의원 정보를 따른다. */
   wordmark: "Warmwell",
   title: "웜웰한의원 | 하루 중 언제 불편한지 표시하고 예약하세요",
-  description: "하얀 약장의 서랍을 열어 진료를 고르고, 하루 줄 위에 불편한 때를 표시해 예약하세요.",
+  description: "진료별 소요 시간과 비용 안내, 초진 예약 가능일을 확인하고 원하는 시간에 예약을 신청할 수 있습니다.",
   /** 1200×630, public/og.png */
   ogImage: "/og.png",
   locale: "ko_KR",

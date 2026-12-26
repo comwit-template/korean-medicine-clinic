@@ -185,7 +185,7 @@ describe('견본 예약', () => {
     }
     const made = await sampleBooking.create(input)
     expect(made).toMatchObject({ doctorName: doctor.name, treatment: treatment.name, status: 'requested', phone: '010-0000-0000', minutes: treatment.minutes })
-    await expect(sampleBooking.create(input)).rejects.toThrow('방금 찬')
+    await expect(sampleBooking.create(input)).rejects.toThrow('선택한 시간은 이미 마감')
     // 진료와 정리 시간이 끝나는 시각까지 그 의사의 칸이 찬다.
     const sheet = (await sampleBooking.calendar()).doctors[doctor.id].find(({ day }) => day === before.day)!
     const until = start + treatment.minutes + info.booking.buffer
@@ -204,7 +204,7 @@ describe('견본 예약', () => {
       answers: {}, agreed: true as const, sensitiveAgreed: false,
     }
     await expect(sampleBooking.create({ ...input, treatmentId: other.id, minutes: other.minutes })).rejects.toThrow('받지 않는 진료')
-    await expect(sampleBooking.create({ ...input, minutes: 10 })).rejects.toThrow('시간이 바뀌었어요')
+    await expect(sampleBooking.create({ ...input, minutes: 10 })).rejects.toThrow('진료 소요 시간이 바뀌었습니다')
     await expect(sampleBooking.create({ ...input, agreed: false as true })).rejects.toThrow('개인정보')
     await expect(sampleBooking.create({ ...input, marks: [{ hour: 3, word: '' }] })).rejects.toThrow('동의')
   })
