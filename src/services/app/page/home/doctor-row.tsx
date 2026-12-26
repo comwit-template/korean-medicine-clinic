@@ -3,22 +3,23 @@
 import Link from 'next/link'
 import type { Doctor } from '@/lib/clinic'
 import { focusRing } from '@/lib/interaction'
+import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
-import { container, Photo, sectionTitle } from '@/services/app/_components'
+import { container, DoctorPhoto, sectionTitle } from '@/services/app/_components'
 
-/** 휴대폰에서는 옆으로 넘기고 넓은 화면에서는 나란히 세운다. */
+/** 견본에서는 작은 화면에도 세 진료실을 한 줄에 놓는다. */
 export function DoctorRow({ doctors }: { doctors: Doctor[] }) {
   if (!doctors.length) return null
   return (
     <section className="pt-24 md:pt-40">
       <h2 className={cn(container, sectionTitle)}>의료진</h2>
       <ul className={cn(container, 'no-scrollbar mt-8 flex snap-x scroll-px-5 gap-4 overflow-x-auto md:mt-12 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible')}>
-        {doctors.map(({ id, slug, name, role, line, photo }) => (
-          <li key={id} className="w-[74vw] shrink-0 snap-start md:w-auto">
-            <Link href={`/doctors#${slug}`} className={cn('block', focusRing)}>
-              {photo ? <Photo image={photo} alt={`${name} ${role}`} sizes="(min-width: 768px) 32vw, 74vw" className="aspect-[4/5] w-full" /> : null}
-              <p className="mt-4 flex items-baseline gap-2.5"><span className="font-serif text-[1.625rem]">{name}</span><span className="text-label text-muted-foreground">{role}</span></p>
-              <p className="mt-1 text-body text-pretty text-soft-foreground">{line}</p>
+        {doctors.map((doctor) => (
+          <li key={doctor.id} className={cn('shrink-0 snap-start md:w-auto', sampleSite ? 'w-[min(calc((100%-2rem)/3),10rem)]' : 'w-[min(40vw,10rem)]')}>
+            <Link href={`/doctors#${doctor.slug}`} className={cn('block', focusRing)}>
+              <DoctorPhoto doctor={doctor} sizes="(min-width: 768px) 32vw, 160px" className="aspect-[4/5] w-full" />
+              <p className="mt-4 flex flex-wrap items-baseline gap-2.5"><span className="font-serif text-[1.625rem]">{doctor.name}</span>{doctor.role ? <span className="text-label text-muted-foreground">{doctor.role}</span> : null}</p>
+              {doctor.line ? <p className="mt-1 text-body text-pretty text-soft-foreground">{doctor.line}</p> : null}
             </Link>
           </li>
         ))}

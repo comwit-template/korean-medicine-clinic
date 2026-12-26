@@ -4,8 +4,9 @@ import { clock, dayLabel } from '@/lib/booking'
 import { Button } from '@/lib/components/ui/button'
 import { Skeleton } from '@/lib/components/ui/skeleton'
 import { DAY_NOTE, groupTimes, type VisitTime } from '@/lib/clinic'
+import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
-import { pageTitle, Photo, VisitCalendar } from '@/services/app/_components'
+import { pageTitle, DoctorPhoto, VisitCalendar } from '@/services/app/_components'
 import type { Draft } from './use-draft'
 
 export function TimeStep({ draft }: { draft: Draft }) {
@@ -18,6 +19,7 @@ export function TimeStep({ draft }: { draft: Draft }) {
         <div role="radiogroup" aria-label="담당 선택" className="no-scrollbar -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 md:mx-0 md:mt-8 md:px-0">
           {[null, ...able].map((item) => {
             const on = item?.id === doctor?.id
+            const withPhoto = item && (sampleSite || item.photo)
             return (
               <Button
                 key={item?.id ?? 'any'}
@@ -27,9 +29,14 @@ export function TimeStep({ draft }: { draft: Draft }) {
                 role="radio"
                 aria-checked={on}
                 onClick={() => go({ doctor: item?.slug ?? null, at: null })}
-                className={cn('flex h-16 shrink-0 items-center gap-3 rounded-control border pr-5 text-left', on ? 'border-foreground bg-paper' : 'border-border hover:border-input', !item?.photo && 'pl-5')}
+                className={cn(
+                  'flex h-16 shrink-0 items-center gap-3 rounded-control border pr-5 text-left',
+                  on ? 'border-foreground bg-paper' : 'border-border hover:border-input',
+                  !withPhoto && 'pl-5',
+                  sampleSite && !item?.role && 'max-sm:min-w-16 max-sm:grow max-sm:flex-col max-sm:justify-center max-sm:gap-0.5 max-sm:px-1',
+                )}
               >
-                {item?.photo ? <Photo image={item.photo} alt="" sizes="64px" className="h-full w-13 object-[50%_20%]" /> : null}
+                {item ? <DoctorPhoto doctor={item} sizes="52px" className={cn('h-full w-13 object-[50%_20%]', sampleSite && !item.role && 'max-sm:h-7.5 max-sm:w-6')} /> : null}
                 <span>
                   <span className="block text-body font-medium">{item?.name ?? '지정 안 함'}</span>
                   {item?.role ? <span className="block text-caption font-normal text-muted-foreground">{item.role}</span> : null}

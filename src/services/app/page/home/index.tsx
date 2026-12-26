@@ -1,5 +1,6 @@
 'use client'
 
+import { sampleSite } from '@/lib/site-mode'
 import { useClinic } from '@/services/app/state/clinic'
 import { DaySection } from './day-section'
 import { DoctorRow } from './doctor-row'
@@ -19,7 +20,7 @@ export default function Home() {
       <DaySection day={info.day} />
       <VisitPreview visit={info.visit} />
       <ToolGrid tools={info.tools} />
-      <DoctorRow doctors={doctors.filter((doctor) => doctor.photo)} />
+      <DoctorRow doctors={sampleSite ? doctors : doctors.filter((doctor) => doctor.photo)} />
     </div>
   )
 }
