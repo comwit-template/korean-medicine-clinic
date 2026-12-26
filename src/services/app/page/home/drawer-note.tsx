@@ -45,10 +45,10 @@ function TodayNote({ clinic, doctors }: { clinic: Clinic; doctors: Doctor[] }) {
       </p>
     )
   return (
-    <div className="h-full animate-in py-5 duration-500 fade-in md:grid md:grid-cols-[minmax(10rem,3fr)_9fr_auto] md:items-center md:py-0">
-      <h2 className={cn(cell, 'font-serif text-[1.75rem] leading-tight md:text-[2rem]')}>{next.today ? '오늘' : dayLabel(next.day)}</h2>
+    <div className="h-full animate-in py-5 duration-500 fade-in md:grid md:grid-cols-[auto_1fr_auto] md:items-center md:py-0 xl:grid-cols-[minmax(10rem,3fr)_9fr_auto]">
+      <h2 className={cn(cell, 'font-serif text-[1.75rem] leading-tight whitespace-nowrap xl:text-[2rem]')}>{next.today ? '오늘' : dayLabel(next.day)}</h2>
       <div className={cn(cell, 'mt-1 md:mt-0')}>
-        <p className="text-label text-muted-foreground">{next.today ? `${first.name} 기준 ${first.minutes}분이에요.` : `오늘은 ${DAY_NOTE[next.todayState]}이에요. 가장 가까운 날이에요.`}</p>
+        <p className="text-label text-muted-foreground">{next.today ? `${first.name} 기준 ${first.minutes}분이에요.` : `오늘은 ${next.todayState === 'away' ? '빈 시각이 없어요' : `${DAY_NOTE[next.todayState]}이에요`}. 가장 가까운 날이에요.`}</p>
         <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
           {next.times.slice(0, 6).map(({ start }) => (
             <li key={start}>
